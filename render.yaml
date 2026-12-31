@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: nova-ai-commerce-api
+    runtime: python
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
+      - key: FRONTEND_ORIGIN
+        value: https://nova-ai-commerce-web.onrender.com
+      - key: APP_ENV
+        value: production
+      - key: AI_MAX_OUTPUT_TOKENS
+        value: "300"
+      - key: AI_MAX_INPUT_CHARS
+        value: "6000"
+      - key: AI_MAX_MESSAGE_LENGTH
+        value: "1000"
+      - key: AI_MAX_HISTORY_MESSAGES
+        value: "6"
+      - key: AI_TEMPERATURE
+        value: "0.2"
+      - key: AI_RATE_LIMIT
+        value: 10/minute
+      - key: PRODUCT_RATE_LIMIT
+        value: 60/minute
+      - key: AI_TIMEOUT_SECONDS
+        value: "20"
+
+  - type: web
+    name: nova-ai-commerce-web
+    runtime: static
+    rootDir: .
+    buildCommand: node scripts/generate-config.js
+    staticPublishPath: frontend
+    envVars:
+      - key: API_BASE_URL
+        value: https://nova-ai-commerce-api.onrender.com

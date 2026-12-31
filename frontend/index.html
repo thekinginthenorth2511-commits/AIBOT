@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nova Commerce — Smart Shopping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <header class="site-header"><nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="index.html">nova<span>.</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    <div class="nav-links"><a class="active" href="index.html">Home</a><a href="products.html">Products</a><a href="#categories">Categories</a></div>
+    <a class="cart-link" href="cart.html">Cart <span class="cart-count">0</span></a>
+  </nav></header>
+  <main>
+    <section class="hero container">
+      <div class="hero-copy"><p class="eyebrow">AI-powered shopping</p><h1>Better picks.<br><em>Less searching.</em></h1><p>Discover thoughtful technology and everyday essentials, with an AI shopping assistant that only recommends products from our real catalogue.</p><div class="hero-actions"><a class="btn primary" href="products.html">Shop collection</a><button class="btn ghost" data-open-chat>Ask Nova AI</button></div></div>
+      <div class="hero-visual"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-card"><span>Nova picks</span><strong>Technology that fits your life.</strong><small>Curated from verified catalogue products</small></div></div>
+    </section>
+    <section class="trust container"><div><strong>Verified catalogue</strong><span>Real products and prices</span></div><div><strong>AI-assisted</strong><span>Recommendations from our catalogue</span></div><div><strong>Secure demo cart</strong><span>Stored locally in your browser</span></div></section>
+    <section class="section container" id="categories"><p class="eyebrow">Browse by category</p><h2>Find your next favorite</h2><div id="category-grid" class="category-grid"><div class="skeleton"></div></div></section>
+    <section class="section container"><div class="section-head"><div><p class="eyebrow">Featured collection</p><h2>Popular right now</h2></div><a href="products.html">View all →</a></div><div id="featured-grid" class="product-grid"><div class="skeleton"></div></div></section>
+  </main>
+  <footer class="footer container"><a class="brand" href="index.html">nova<span>.</span></a><p>AI-powered shopping demo. No real payment processing.</p></footer>
+  <div id="chat-root"></div>
+  <script src="js/config.js"></script><script src="js/app.js"></script><script src="js/ai-chat.js"></script>
+</body>
+</html>

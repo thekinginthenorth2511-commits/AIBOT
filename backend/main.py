@@ -12,6 +12,7 @@ from .ai_service import (
     ai_service,
     availability_fact,
     matching_products,
+    out_of_stock_products,
     select_comparison_products,
 )
 
@@ -100,7 +101,9 @@ async def ai_chat(request: Request, payload: ChatRequest):
         fact = availability_fact(message)
         if "compare" in message.lower():
             context_products = select_comparison_products(message)
-        elif any(word in message.lower() for word in ("under", "below", "less than", "between", "cheapest", "budget")):
+        elif "out of stock" in message.lower():
+            context_products = out_of_stock_products()
+        elif any(word in message.lower() for word in ("under", "below", "less than", "within", "between", "cheapest", "budget")):
             context_products = matching_products(message)
         result = await ai_service.generate(
             message,

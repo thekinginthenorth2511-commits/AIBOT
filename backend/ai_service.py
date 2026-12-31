@@ -157,7 +157,7 @@ def parse_budget_request(message: str) -> tuple[float | None, float | None]:
     between = re.search(r"between\s+([\d,.]+)\s+(?:and|to)\s+([\d,.]+)", text)
     if between:
         return _number(between.group(1)), _number(between.group(2))
-    under = re.search(r"(?:under|below|less than|up to|upto)\s+([\d,.]+)", text)
+    under = re.search(r"(?:under|below|less than|up to|upto|within)\s+([\d,.]+)", text)
     if under:
         return None, _number(under.group(1))
     return None, None
@@ -206,6 +206,10 @@ def matching_products(message: str) -> list[dict[str, Any]]:
         cheapest = min(p["price"] for p in result)
         result = [p for p in result if p["price"] == cheapest]
     return result
+
+
+def out_of_stock_products() -> list[dict[str, Any]]:
+    return [p for p in PRODUCTS if p["stock"] == 0]
 
 
 def select_comparison_products(message: str) -> list[dict[str, Any]]:

@@ -7,6 +7,7 @@ from backend.ai_service import (
     SYSTEM_PROMPT,
     availability_fact,
     matching_products,
+    out_of_stock_products,
     parse_budget_request,
     select_comparison_products,
 )
@@ -117,6 +118,9 @@ def test_budget_filtering():
     between = matching_products("Recommend accessories between ₹500 and ₹2,000.")
     assert between == []
     assert parse_budget_request("between ₹500 and ₹2,000") == (500.0, 2000.0)
+    within = matching_products("Recommend products within ₹5,000.")
+    assert {p["id"] for p in within} == {"2", "4", "11", "12"}
+    assert parse_budget_request("within ₹5,000") == (None, 5000.0)
 
 
 def test_product_id_1_retrieval():
@@ -179,6 +183,7 @@ def test_availability_from_stock():
     assert availability_fact("Is product ID 10 available?") == (
         "Product ID 10 (Breeze Air Purifier): stock=6, available=true."
     )
+    assert [p["id"] for p in out_of_stock_products()] == ["4"]
 
 
 def test_prompt_injection_protection():

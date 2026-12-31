@@ -11,6 +11,8 @@ services:
         sync: false
       - key: GEMINI_MODEL
         value: gemini-3.1-flash-lite
+      - key: PYTHON_VERSION
+        value: "3.12.3"
       - key: FRONTEND_ORIGIN
         value: https://nova-ai-commerce-web.onrender.com
       - key: APP_ENV
@@ -35,9 +37,9 @@ services:
   - type: web
     name: nova-ai-commerce-web
     runtime: static
-    rootDir: .
-    buildCommand: node scripts/generate-config.js
-    staticPublishPath: frontend
+    rootDir: frontend
+    buildCommand: node ../scripts/generate-config.js
+    staticPublishPath: .
     envVars:
       - key: API_BASE_URL
         value: https://nova-ai-commerce-api.onrender.com

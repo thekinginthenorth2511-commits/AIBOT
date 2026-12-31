@@ -86,10 +86,12 @@ Open http://127.0.0.1:5500/index.html. CORS allows this origin by default.
 - A Python Web Service named `nova-ai-commerce-api`
 - A Static Site named `nova-ai-commerce-web`
 - Backend start command `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
+- Backend Python version pinned to `3.12.3`
 - Backend health check `/health`
 - Frontend build generation from `API_BASE_URL`
 
-The static-site build reads `API_BASE_URL` and generates `frontend/js/config.js`. The local
+The static-site build runs from `frontend/`, reads `API_BASE_URL`, and generates
+`frontend/js/config.js`. The local
 `config.js` defaults to `http://127.0.0.1:8000`; production builds replace it with the
 Render backend URL. Render must configure `GEMINI_API_KEY` as a secret environment
 variable. Never place it in `config.js`, frontend JavaScript, or source control.
